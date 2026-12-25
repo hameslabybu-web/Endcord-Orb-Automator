@@ -1,0 +1,7 @@
+{
+  "name": "OrbFarmer",
+  "description": "Auto-enroll, auto-progress, and auto-claim Discord Quests — with settings and sequential processing",
+  "authors": [{ "name": "VICTIM", "id": "0" }],
+  "main": "index.js",
+  "hash": "REPLACE_WITH_SHA256_OF_index.js"
+}
