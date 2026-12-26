@@ -1,0 +1,46 @@
+name: Update manifest hash
+
+on:
+  push:
+    paths:
+      - index.js
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute SHA-256 and update manifest.json
+        run: |
+          set -e
+          HASH=$(sha256sum index.js | awk '{print $1}')
+          echo "SHA-256: $HASH"
+
+          python3 - <<PY
+          import json, sys
+          with open("manifest.json") as f:
+              m = json.load(f)
+          if m.get("hash") == "$HASH":
+              print("Hash already up to date — nothing to do")
+              sys.exit(0)
+          m["hash"] = "$HASH"
+          with open("manifest.json", "w") as f:
+              json.dump(m, f, indent=2)
+              f.write("\n")
+          PY
+
+          if git diff --quiet manifest.json; then
+            echo "No diff after hash update"
+            exit 0
+          fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore: update manifest hash [skip ci]"
+          git push
