@@ -1,7 +1,7 @@
 {
   "name": "OrbFarmer",
-  "description": "Auto-enroll, auto-progress, and auto-claim Discord Quests — fastest safe cadence, JIT enrollment, suspension-aware",
+  "description": "Auto-enroll, auto-progress, and auto-claim Discord Quests",
   "authors": [{ "name": "VICTIM", "id": "0" }],
   "main": "index.js",
-  "hash": "REPLACE_WITH_SHA256_OF_index.js"
+  "hash": "PASTE_SHA256_OF_INDEX_JS_HERE"
 }
